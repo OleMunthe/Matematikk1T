@@ -16,7 +16,7 @@
 <a href="#del-0">Sammendrag</a>
 <a href="#del-1">Formlikhet</a>
 <a href="#del-2">Pytagoras</a>
-<a href="#del-3">Sinus, cosiunus og tangens i rettvinklede trekanter</a>
+<a href="#del-3">Sinus, cosinus og tangens i rettvinklede trekanter</a>
 <a href="#del-4">Enhetssirkelen</a>
 <a href="#del-5">Arealsetningen</a>
 <a href="#del-6">Sinussetningen</a>
@@ -41,7 +41,7 @@
      <img src="formlikhet.png" alt="..." style="width: 25%;">
       <li>pytagoras: \(\text{hyp}^2 = \text{kat}^2_1 + \text{kat}^2_2\)</li>
 <br>
-      <li>sinus, cosiunus og tangens i rettvinklede trekanter</li>
+      <li>sinus, cosinus og tangens i rettvinklede trekanter</li>
        <img src="def.png" alt="..." style="width: 52%;">
        <li>enhetssirkelen</li>
       <img src="enhetdef.png" alt="..." style="width: 30%;">
@@ -307,12 +307,12 @@ Simuleringen nedenfor viser hvordan verdiene endrer seg når vinkelen endres:
         Bestem lengden \(x\) av hypotenusen i trekanten over.
 
         <div class="solution">
-        Vi regner ut \(\sin 37^{\text{o}} \approx 0\text{,60}\) på kalkulator.
+        Vi regner ut \(\cos 43^{\text{o}} \approx 0\text{,73}\) på kalkulator.
          \[
-              \sin 37^{\text{o}} = \frac{6}{x} \;\;\Rightarrow\;\;
-              0\text{,}60 = \frac{6}{x} \;\;\Rightarrow\;\;
-              x = \frac{6}{0\text{,}60} \;\;\Rightarrow\;\;
-            x = 10
+              \cos 43^{\text{o}} = \frac{2}{x} \;\;\Rightarrow\;\;
+              0\text{,}73 = \frac{2}{x} \;\;\Rightarrow\;\;
+              x = \frac{2}{0\text{,}73} \;\;\Rightarrow\;\;
+            x = 2\text{,}7
           \]
         </div>
       </div>
@@ -346,7 +346,7 @@ Ved hjelp av definisjonene og trekantene over får vi følgende:
 For å bestemme andre verdier enn de som er i tabellen over, må vi bruke kalkulator.
 
              <div class="note">
-      <strong>Merk:</strong> Sinus-, cosinus- og tangensverdier er et <em>forholdstall</em>; De sier ikke noe om lengdene av sidekantene alene, 
+      <strong>Merk:</strong> Sinus-, cosinus- og tangensverdier er  <em>forholdstall</em>; De sier ikke noe om lengdene av sidekantene alene, 
       de sier bare hvor lange sidekantene er i forhold til hverandre. Verdiene er uavhengig av størrelsen på trekanten; F.eks. er \(\sin 30^{\text{o}} = \frac{1}{2}\) i alle trekanter, 
       uavhengig av størrelsen på trekanten.
       </div>
@@ -375,6 +375,11 @@ For å bestemme andre verdier enn de som er i tabellen over, må vi bruke kalkul
       Ved å bruke de omvendte (inverse) funksjonene til sinus, cosinus og tangens kan vi bruke kalkulator for å bestemme vinkler i rettvinklede trekanter når lengden av sidekantene er kjente.
 
       <img src="defa.png" alt="..." style="width: 67%;">
+
+                   <div class="note">
+      <strong>Merk:</strong>  Skrivemåten \(\sin^{-1}(x)\) betyr den omvendte sinusfunksjonen,
+ikke \(\frac{1}{\sin x}\). Tilsvarende gjelder for cosinus og tangens.
+      </div>
 
       <div class="example">
         <h3>Eksempel</h3>
@@ -483,7 +488,7 @@ Fra arealformelen for en trekant og definisjonen av sinus, kan vi utlede følgen
 
              <div class="note">
       <strong>Merk:</strong> Det er egentlig tre "utgaver" av arealsetningen;
-      \[ \text{Areal} = \frac{1}{2} b \cdot c \cdot \sin \angle A = \frac{1}{2} a \cdot b \cdot \sin \angle B = \frac{1}{2} a \cdot b \cdot \sin \angle C  \]
+      \[ \text{Areal} = \frac{1}{2} b \cdot c \cdot \sin \angle A = \frac{1}{2} a \cdot c \cdot \sin \angle B = \frac{1}{2} a \cdot b \cdot \sin \angle C  \]
       eller mer generelt
       \[ \text{Areal} = \frac{1}{2} \cdot \text{sidekant} \cdot \text{sidekant} \cdot \sin (\text{vinkel mellom sidekantene}) \]
       </div>
@@ -546,12 +551,12 @@ Ved hjelp av pytagoras og definisjonen av cosinus kan vi utlede følgende sammen
       <strong>Merk:</strong> Det er egentlig tre "utgaver" av cosinussetningen;
       $$
               \begin{align} 
-                a^2 &= b^2 + c^2 - 2ac \cos \angle A \\
+                a^2 &= b^2 + c^2 - 2bc \cos \angle A \\
                 b^2 &= a^2 + c^2 - 2ac \cos \angle B \\
                 c^2 &= a^2 + b^2 - 2ab \cos \angle C \\
               \end{align}
       $$
-      Legg merke til at vinkelen som brukes er vinkelen ovenfor sidekante på venstre side av likningen.
+      Legg merke til at vinkelen som brukes er vinkelen overfor sidekanten på venstre side av likningen.
       </div>
 
       <div class="example">

@@ -141,7 +141,7 @@ else:
  <strong>Potens:</strong> Eksponenten forteller hvor mange ganger grunntallet skal multipliseres med seg selv.
     \[5^3 = 5 \cdot 5 \cdot 5 \]
      
-  <strong>Kvadratrot:</strong> Det samme som opphøyde i en halv, som blir det positive tallet som ganger seg selv blir tallet i kvadratrota.
+  <strong>Kvadratrot:</strong> Det samme som opphøyd i en halv, som blir det positive tallet som ganger seg selv blir tallet i kvadratrota.
     \[ \sqrt{9} = 9^{\frac{1}{2}} = 3  \]
       
     <strong>\(n\)'te rot:</strong> Det samme som opphøyd i \(1/n\), som blir det tallet som ganger seg selv \(n\) ganger blir grunntallet.
@@ -209,7 +209,7 @@ For å holde orden på utregningene er det lurt å dele opp utregninger i ledd (
       </div>
 
 
-I uttrykk med parenteser er det lurt å regne ut det som stør inni parentesen først (som det er gjort over), 
+I uttrykk med parenteser er det lurt å regne ut det som står inni parentesen først (som det er gjort over), 
 men hvis parentesen inneholder bokstavuttrykk må vi gange inn i parentesen, slik:
 <img src="parenteser.png" alt="..." style="width: 67%;">
 
@@ -293,7 +293,7 @@ De grunnleggende brøkreglene er følgende:
 </div>
 
       <div class="note">
-<strong>Merk:</strong> Når vi legger sammen brøker må brøkene ha lik nevner (altså; tallet under brøkstreken må være det samme i begge brøkene). 
+<strong>Merk:</strong> Når vi legger sammen brøker, må brøkene ha lik nevner (altså; tallet under brøkstreken må være det samme i begge brøkene). 
       </div>
 
       <div class="example">
@@ -402,7 +402,7 @@ print(a)
 <strong>Merk:</strong> Likhetstegnet (=) har en annen betydning i programmering enn i vanlig matematikk.<br><br>
 
 I vanlig matematikk leser vi likhetstegnet som "er lik" ("er det samme som").<br>
-I programmeting leser vi likhetstegnet som "får verdien".<br><br>
+I programmering leser vi likhetstegnet som "får verdien".<br><br>
 
 <strong>Matematikk:</strong> a = a + b betyr at b = 0<br>
 <strong>Python:</strong> a = a + b betyr at a får ny verdi: gammel a-verdi + b-verdien
@@ -434,7 +434,7 @@ while n < 5: # så lenge n er mindre enn 5
 
 
       <div class="note">
-<strong>Merk:</strong> Det er ikke meningen av det er selve programmeringen som skal være utfordringen i oppgavene dere får.
+<strong>Merk:</strong> Det er ikke meningen at det er selve programmeringen som skal være utfordringen i oppgavene dere får.
 Derfor spør ofte oppgaver om å lage en "algoritme" (oppskrift) istedenfor, eller i tillegg, til å lage en programkode.
       </div>
 
@@ -458,7 +458,7 @@ Derfor spør ofte oppgaver om å lage en "algoritme" (oppskrift) istedenfor, ell
           \(T_3 = T_2 + 3 \) <br>
           \(T_4 = T_3 + 4 \) <br>
           \( \vdots \) <br><br>
-          I algoritemen må vi ta summen av disse tallene:
+          I algoritmen må vi ta summen av disse tallene:
               <ul>
                 <li>definere det første trekanttallet \(T_1 = 1\)</li>
                  <li>definere summen \(S_1 = 1\)</li>
@@ -489,7 +489,7 @@ print(S)
 n = 1 # Startverdi for trekanttallnummeret
 T = 1 # Startverdi trekanttall
 S = 1 # Startverdi for summen
-while n < 21: # så lenge trekantallnummeret er mindre enn 21
+while n < 20: # så lenge trekanttallnummeret er mindre enn 20
   n = n + 1
   T = T + n
   S = S + T
@@ -501,7 +501,7 @@ print(S)
         <div class="example">
         <h3>Eksempel</h3>
         Fibonacci-tallene er gitt ved \( 1, 1, 2, 3, 5, 8, 13, 21, ... \) <br>
-        Beskriv mønsteret og lag et program som regner ut forholdet mellom et tall og det neste tallet i følgen. Gjør dette for de 20 første tallene.
+        Beskriv mønsteret og lag et program som regner ut de 20 første forholdstallene mellom to påfølgende tall.
         <div class="solution">
         Følgen starter med 1 og 1. Deretter er et tall summen av de to foregående tallene.
         <pre class="codebox"><code>    
@@ -509,15 +509,14 @@ a = 1 # Det første tallet
 b = 1 # Det neste tallet
 for n in range(20): # Gjentar følgende 20 ganger:
   print(a/b)
-  a = a + b # a får verdien etter b i følgen 
-  b = a + b # b får verdien etter a i følgen
+  a, b = b, a + b    # a får verdien til b, og b får verdien til summen av a og b
       </code></pre>
       <pre class="outputbox"><code>1.0
+1.0
+0.5
 0.6666666666666666
-0.625
-0.6190476190476191
+0.6
 ...
-0.6180339887498951
 0.6180339887498949</code></pre>
         </div>
       </div>
@@ -545,13 +544,13 @@ print(f(1), f(2), f(3))
 
 <h2></h2>
 <h3>if-betingelse</h3>
-<p>Vi kan lage programer med "if" (hvis), "elif" (ellers hvis) og "else" (ellers).</p>
+<p>Vi kan lage programmer med "if" (hvis), "elif" (ellers hvis) og "else" (ellers).</p>
 
   <div class="example">
         <h3>Eksempel</h3>
         <pre class="codebox"><code>
 alder = 16 # skriv inn alderen din
-if alder < 12:
+if alder <= 12:
   print('Du er et barn')
 elif alder > 18:
   print('Du er voksen')
@@ -565,8 +564,8 @@ else:
 
         <div class="solution">
         Variabelen "alder" får verdien 16.<br><br>
-        Programmet sjekker om "alder" er mindre enn 12.<br>
-        ("alder" er ikke mindre enn 12, så programmet går videre)<br><br>
+        Programmet sjekker om "alder" er lik eller mindre enn 12.<br>
+        ("alder" er ikke lik eller mindre enn 12, så programmet går videre)<br><br>
         Programmet sjekker om "alder" er mer enn 18.<br>
          ("alder" er ikke mer enn 18, så programmet går videre)<br><br>
          Programmet sjekker om "alder" er mer enn 12.<br>
@@ -576,7 +575,7 @@ else:
 
       
 <div class="note">
-<strong>Merk:</strong> Programkoden over illustrerer hvordan vi kan bruke if-test, men eksempelet innholder veldig lite matematikk.
+<strong>Merk:</strong> Programkoden over illustrerer hvordan vi kan bruke if-test, men eksempelet inneholder veldig lite matematikk.
 Derfor er IKKE dette et typisk eksempel på oppgave du får på prøve. Eksempelet nedenfor er et bedre eksempel på en oppgave du kan få på prøve.
       </div>
 

@@ -1,6 +1,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta charset="UTF-8">
-  <title>Regneregler</title>
+  <title>Polynomfunksjoner</title>
 
   <!-- MathJax -->
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -20,6 +20,7 @@
 <a href="#del-2">Lineære funksjoner</a>
 <a href="#del-3">Andregradsfunksjoner</a>
 <a href="#del-4">Polynomfunksjoner</a>
+<a href="#del-5">Polynomdivisjon</a>
 </nav>
 
 
@@ -192,7 +193,7 @@ Vi plasserer punktene og skisserer en graf:
 <script src="lineaer-funksjon.js" defer></script>
    
       <div class="note">
-<strong>Merk:</strong>  Vi skriver ofte \(y=ax +b\) for lineære funksjoner, istedenfor \(f(x)=ax +b\). Når vi bruker \(y\) istedenfor \(f(x)\) sier vi "likningen til linja". 
+<strong>Merk:</strong>  Vi skriver ofte \(y=ax +b\) for lineære funksjoner, i stedet for \(f(x)=ax +b\). Når vi bruker \(y\) i stedet for \(f(x)\) sier vi "likningen til linja". 
       </div>
 
 
@@ -203,7 +204,7 @@ Vi plasserer punktene og skisserer en graf:
         Bestem likningen til linja.
 
         <div class="solution">
-         Signingstallet er
+         Stigningstallet er
          \[  a = \frac{\Delta y}{\Delta x} = \frac{3 - 2}{5 - 1} = \frac{1}{4}  \]
           Ett-punktsformelen med utgangspunkt i \((1, 2)\) gir da
          $$
@@ -236,7 +237,7 @@ Vi plasserer punktene og skisserer en graf:
 x2, y2 = 5, 3
 
 a = (y2 - y1)/(x2 - x1)
-b = y_1 - a*x1
+b = y1 - a*x1
 
 print('y = ', a, 'x + ', b)</code></pre>
 <pre class="outputbox"><code>y =  0.25 x +  1.75</code></pre>
@@ -334,7 +335,8 @@ print('y = ', a, 'x + ', b)</code></pre>
       <img src="andrefunk.png" alt="..." style="width: 67%;">
 
                    <div class="note">
-      <strong>Merk:</strong> Andregradsfunksjoner er speilsymmetriske. Dermed er topp-/bunnpunktet midt mellom nullpunktene.
+      <strong>Merk:</strong> Andregradsfunksjoner er speilsymmetriske rundt linja \(x=-\frac{b}{2a}).<br><br>
+      Dermed er topp-/bunnpunktet midt mellom eventuelle nullpunkter.
       </div>
 
                <div class="example">
@@ -362,7 +364,7 @@ print('y = ', a, 'x + ', b)</code></pre>
           Bunnpunktet ville da vært \((1, -1)\), som gir 
           \[ -1 = a \cdot 2 \cdot (-2) = -4a \;\; \rightarrow \;\; a = \frac{1}{4} \]
           Dermed er funksjonsuttrykket
-        \[ f(x) = \frac{1}{4}(x+1)(x-3) + 2 = \frac{1}{4}x^2 - \frac{1}{4} \cdot 2x - \frac{1}{4}\cdot 3 + 2 = \frac{1}{4}x^2 - \frac{1}{2}x + \frac{5}{8}  \]
+        \[ f(x) = \frac{1}{4}(x+1)(x-3) + 2 = \frac{1}{4}x^2 - \frac{1}{4} \cdot 2x - \frac{1}{4}\cdot 3 + 2 = \frac{1}{4}x^2 - \frac{1}{2}x + \frac{5}{4}  \]
         </div>
       </div>
 
@@ -371,7 +373,7 @@ print('y = ', a, 'x + ', b)</code></pre>
       \[f(x) = 0 \;\; \text{ når } \;\; x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}\]
       Andregradsfunksjoner kan ha to, ett eller ingen nullpunkter.
       <img src="antløsninger.png"..." style="width: 85%;">
-      \[ \text{To: }b^2 + 4ac > 0 \hphantom{\text{To: }b^2 + 4ac > 0} \text{Ett: }b^2 + 4ac = 0 \hphantom{\text{To: }b^2 + 4ac > 0}\text{Ingen: }b^2 + 4ac < 0 \]
+      \[ \text{To: }b^2 - 4ac > 0 \hphantom{\text{To: }b^2 - 4ac > 0} \text{Ett: }b^2 - 4ac = 0 \hphantom{\text{To: }b^2 - 4ac > 0}\text{Ingen: }b^2 - 4ac < 0 \]
       
          <div class="example">
         <h3>Eksempel</h3>
@@ -454,11 +456,12 @@ Dermed kan eksempelet over også løses ved å se hva \(c\) må være hvis \(f\)
         </div>
       </div>
 
+</section>
 
-
+<section id="del-5">
 <h2>Polynomdivisjon</h2>
 <p>
-Vi har ikke en enkel formel for å finne nullpunktene til tredjegradsfunksjoner, slik som vi har <em>abc</em>-formelen for andregradsfuksjoner,
+Vi har ikke en enkel formel for å finne nullpunktene til tredjegradsfunksjoner, slik som vi har <em>abc</em>-formelen for andregradsfunksjoner,
 men vi kan bruke noe som kalles <em>polynomdivisjon</em> for å faktorisere funksjonen dersom vi vet hva ett av nullpunktene er.
 </p>
 

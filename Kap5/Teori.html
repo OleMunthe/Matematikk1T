@@ -1,11 +1,12 @@
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta charset="UTF-8">
-  <title>Regneregler</title>
+  <title>Funksjonsdrøfting</title>
 
   <!-- MathJax -->
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
 <link rel="stylesheet" href="styleTeori.css">
+<link rel="stylesheet" href="vekstfart.css">
 </head>
 
 <body>
@@ -72,7 +73,7 @@
         <h3>Eksempel</h3>
         Grafen viser høyden til en plante \(x\) uker etter at vi har plantet den. 
         <img src="plantegj.png" alt="..." style="width: 67%;">
-        Bestem den gjennomsnittlge vekstfarten mellom uke 5 og uke 10.<br>
+        Bestem den gjennomsnittlige vekstfarten mellom uke 5 og uke 10.<br>
         Gi en praktisk tolkning av svaret.
 
         <div class="solution">
@@ -84,7 +85,97 @@
 <h2></h2>
       <strong>Momentan vekstfart:</strong> Hvor mye \(y\) endrer seg i forhold til \(x\) mellom to punkter som ligger <em>uendelig</em> nærme hverandre.
 <img src="momvek.png" alt="..." style="width: 67%;">
-      I praksis kan vi bestemme den momentane vekstfarten ved å se på to punkter som ligger <em>veldig</em> nærme hverandre.
+      I praksis kan vi bestemme den momentane vekstfarten ved å se på to punkter som ligger <em>veldig</em> nærme hverandre.<br><br>
+
+      Simuleringen nedenfor viser momentan vekstfart når \(x=2\) og gjennomsnittlig vekstfart mellom \(x=2\) og et punkt vi kan flytte nærmere og nærmere \(x=2\).
+      Vi ser at den gjennomsnittlige vekstfarten nærmer seg den momentane når punktene kommer nærmere hverandre.
+
+      <div id="vekstfart">
+
+    <div class="vf-kontroller">
+
+        <div class="vf-funksjon">
+            \(f(x)=\frac{1}{6}x^2-\frac{1}{6}x-1\)
+        </div>
+
+        <label for="vfA">
+            <i>a</i> = <strong id="vfAVerdi">4</strong>
+        </label>
+
+        <input type="range"
+               id="vfA"
+               min="2.1"
+               max="4"
+               step="0.1"
+               value="4">
+
+        <!-- Gjennomsnittlig vekstfart -->
+
+        <div class="vf-gjennomsnittlig">
+
+            <div class="vf-overskrift">
+                Gjennomsnittlig vekstfart
+            </div>
+
+            <div class="vf-formel">
+
+                <span class="vf-brok">
+
+                    <span class="vf-teller">
+                        Δ<i>y</i>
+                    </span>
+
+                    <span class="vf-nevner">
+                        Δ<i>x</i>
+                    </span>
+
+                </span>
+
+                <span>=</span>
+
+                <span class="vf-brok">
+
+                    <span class="vf-teller"
+                          id="vfDeltaY"></span>
+
+                    <span class="vf-nevner"
+                          id="vfDeltaX"></span>
+
+                </span>
+
+                <span>≈</span>
+
+                <span id="vfGjennomsnittlig"></span>
+
+            </div>
+
+        </div>
+
+        <!-- Momentan vekstfart -->
+
+        <div class="vf-momentan">
+
+            <div class="vf-overskrift">
+                Momentan vekstfart: 0,5
+            </div>
+
+
+
+        </div>
+
+    </div>
+
+    <div class="vf-grafikk">
+
+        <canvas id="vfCanvas"
+                width="1200"
+                height="800"></canvas>
+
+    </div>
+
+</div>
+
+<script src="vekstfart.js" defer></script>
 
 
          <div class="example">
@@ -118,12 +209,12 @@ Den deriverte til \(f(x)\) når \(x=a\) skrives som \(f'(a)\).
         <h3>Eksempel</h3>
         Høyden til planta i de forrige eksemplene er gitt ved 
         \[ h(x) = 0\text{,}20x^2 + 10 \]
-        Bestem \(f'(5)\) ved regning.
+        Bestem \(h'(5)\) ved regning.
 
         <div class="solution">
           $$
           \begin{align}
-         f'(5) = \frac{\Delta y}{\Delta x} \approx \frac{f(5\text{,}1) - f(5)}{5\text{,}1 - 5} &= \frac{0\text{,}20\cdot 5\text{,}1^2 + 10 - (0\text{,}20\cdot 5^2 + 10)}{0\text{,}1} \\
+         h'(5) = \frac{\Delta y}{\Delta x} \approx \frac{h(5\text{,}1) - f(5)}{5\text{,}1 - 5} &= \frac{0\text{,}20\cdot 5\text{,}1^2 + 10 - (0\text{,}20\cdot 5^2 + 10)}{0\text{,}1} \\
          &= \frac{5\text{,}202 + 10 - 5 - 10}{0\text{,}1} \\ 
          &= \frac{0\text{,}202}{0\text{,}1} \\
          &= 2\text{,}02
@@ -177,9 +268,9 @@ Den deriverte til \(f(x)\) når \(x=a\) skrives som \(f'(a)\).
 
         <div class="solution">
           Derivasjonsreglene gir
-          \[  f'(x) = 0\text{,}20\cdot 2x + 0 = 0\text{,}40x \]
+          \[  h'(x) = 0\text{,}20\cdot 2x + 0 = 0\text{,}40x \]
           Altså er den momentane vekstfarten
-          \[ f'(5) = 0\text{,}40 \cdot 5 = 2\text{,}0 \]
+          \[ h'(5) = 0\text{,}40 \cdot 5 = 2\text{,}0 \]
         </div>
       </div>
 </section>
@@ -202,7 +293,7 @@ Den deriverte til \(f(x)\) når \(x=a\) skrives som \(f'(a)\).
           Den deriverte av funksjonen er
           \[  f'(x) = 2x - 4 \]
           Stigningstallet er dermed
-          \[ a = f(1) = 2\cdot 1 - 4 = 2 - 4 = -2 \]
+          \[ a = f'(1) = 2\cdot 1 - 4 = 2 - 4 = -2 \]
           Tangenten er dermed
           \[  y = -2x + b \]
           For å bestemme konstantleddet setter vi inn 
@@ -247,11 +338,20 @@ For funksjonen over gjelder \(f'(1)=f'(3)=f'(5) = 0\).<br><br>
        $$
        Vi lager fortegnsskjema
       <img src="fortegnder.png" alt="..." style="width: 67%;">
-          <strong>Monotoniegenskaper</strong>: Gafen vokser når \( x < 0 \) eller \(x > 1 \), og den synker når \( 0 < x < 1 \).<br><br>
+          <strong>Monotoniegenskaper</strong>: Grafen vokser når \( x < 0 \) eller \(x > 1 \), og den synker når \( 0 < x < 1 \).<br><br>
 
           Grafen har toppunkt i \( (0, f(0)) = (0, 0) \) og bunnpunkt i \( (1, f(1)) = (1, -1) \).
         </div>
       </div>
+
+
+                              <div class="note">
+<strong>Merk:</strong> Selv om \(f'(x) = 0\) trenger ikke grafen å ha et ekstremalpunkt: Vi kan også ha <em>terrassepunkt</em>. 
+<br><br>
+Det enkleste eksempelet på dette er \(f(x) = x^3\), hvor \(f'(0) = 0\), men hvor grafen både vokser før og etter \(x=0\).
+ <img src="terrasse.png" alt="..." style="width: 42%;">
+      </div>
+
 </section>
 
 
@@ -323,7 +423,7 @@ Fra utskriften ser vi at både bredden og lengden må være \(25 \text{ meter} \
 <div class="example">
         <h3>Eksempel</h3>
         <img src="optgraf.png" alt="..." style="width: 42%;">
-    Et raktangel ligger under grafen til \(f(x)\). Rektangelet har hjørner i \((0, 0)\), \((x, 0)\), \((x, f(x))\) og \((0, f(x))\).<br><br>
+    Et rektangel ligger under grafen til \(f(x)\). Rektangelet har hjørner i \((0, 0)\), \((x, 0)\), \((x, f(x))\) og \((0, f(x))\).<br><br>
 
     Vis hvordan vi kan bruke programmering for å bestemme \(x\) slik at arealet blir størst mulig.
 
@@ -358,7 +458,7 @@ Arealet er størst når \(x = 1\).
 <h2>Rasjonale funksjoner</h2>
 Rasjonale funksjoner har uttrykk med \(x\) i nevneren.<br><br>
 
-De enkeleste rasjonale funksjonene er på formen 
+De enkleste rasjonale funksjonene er på formen 
 \[  f(x) = \frac{ax + b}{cx + d} \]
 hvor grafen har følgende egenskaper:
     <ul>
@@ -393,13 +493,13 @@ hvor grafen har følgende egenskaper:
         <h3>Eksempel</h3>
         En rasjonal funksjon har følgende egenskaper:
             <ul>
-      <li>vertikale asymtoter når \(x = 2\) og når \(x = 3\)</li>
+      <li>vertikale asymptoter når \(x = 2\) og når \(x = 3\)</li>
       <li>nullpunkt når \(x  = -1\)</li>
     </ul>
         Bestem funksjonsuttrykket.
 
         <div class="solution">
-        De vertikale asymptoten gir
+        De vertikale asymptotene gir
         \[  f(x) = \frac{ax + b}{(x-2)(x-3)} \]
         Nullpunktet gir 
         \[  f(x) = \frac{x + 1}{(x-2)(x-3)} \]
@@ -514,7 +614,7 @@ Bestem verdien etter 10 år.
 <h3>Eksempel</h3>
 I år 2000 hadde Ole en årslønn på 500 000 kr. Hvert år har årslønna hans økt med 5 %.<br><br>
 
-Skriv et program som beregner hvor mye han tilsammen tjente fra år 2000 til år 2025.
+Skriv et program som beregner hvor mye han til sammen tjente fra år 2000 til år 2025.
 
         <div class="solution">
 <pre class="codebox"><code>
