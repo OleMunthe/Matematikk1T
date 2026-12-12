@@ -6,6 +6,7 @@
   <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 
 <link rel="stylesheet" href="styleTeori.css">
+<link rel="stylesheet" href="funksjonsbegrepet.css">
 </head>
 
 
@@ -52,7 +53,56 @@
 
     <section id="del-1">
       <h2>Funksjonsbegrepet</h2>
+
+      <p>Simuleringen nedenfor viser funksjonsbegrepet: Når vi legger en \(x\)-verdi inn i funksjonen, så er funksjonsverdien tilhørende \(y\)-verdi.</p>
       
+<div id="funksjonsbegrepet">
+
+    <div class="fb-kontroller">
+
+        <label for="fbX">
+            <i>x</i> =
+            <strong id="fbXVerdi">1,5</strong>
+        </label>
+
+        <input type="range"
+       id="fbX"
+       min="-4.4"
+       max="8"
+       step="0.1"
+       value="1.5">
+
+        <div class="fb-funksjonsverdi">
+
+            <i>f</i>(<span id="fbArgument">0</span>)
+            =
+            <span id="fbYVerdi">−5</span>
+
+        </div>
+
+    </div>
+
+    <div class="fb-grafikk">
+
+        <canvas id="fbCanvas"
+                width="1200"
+                height="800"></canvas>
+
+    </div>
+
+</div>
+
+<script src="funksjonsbegrepet.js" defer></script>
+
+
+      <div class="note">
+<strong>Merk:</strong>  \(f(3)\) leser vi som "\(f\) av 3", som betyr funksjonsverdien til \(f\) når \(x=3\).<br><br>
+
+\(f(3)\) betyr <em>IKKE</em> at \(f\) ganges med \(3\). <br><br>
+
+\(f(3)\) betyr at \(3\) puttes inn i funksjonen, og funksjonen gir ut \(y\)-verdien.
+      </div>
+
          <div class="example">
         <h3>Eksempel</h3>
         <img src="funksjon.png" alt="..." style="width: 52%;">

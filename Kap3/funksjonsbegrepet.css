@@ -1,0 +1,83 @@
+#funksjonsbegrepet {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+
+    max-width: 1000px;
+    margin: 0 auto;
+
+    font-family: Arial, sans-serif;
+}
+
+
+/* Kontroller */
+
+#funksjonsbegrepet .fb-kontroller {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    flex: 0 0 200px;
+    gap: 12px;
+}
+
+#funksjonsbegrepet label {
+    display: block;
+    font-size: 16px;
+}
+
+#funksjonsbegrepet input[type="range"] {
+    width: 180px;
+    margin: 0 0 15px;
+    cursor: pointer;
+}
+
+
+/* Funksjonsverdi */
+
+#funksjonsbegrepet .fb-funksjonsverdi {
+    font-family: "Cambria Math", Georgia, serif;
+    font-size: 22px;
+    font-style: normal;
+
+    color: #dc2626;
+}
+
+
+/* Grafikk */
+
+#funksjonsbegrepet .fb-grafikk {
+    flex: 1;
+    min-width: 0;
+}
+
+#funksjonsbegrepet canvas {
+    display: block;
+
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+
+    background: white;
+}
+
+
+/* Mobilvisning */
+
+@media (max-width: 650px) {
+
+    #funksjonsbegrepet {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    #funksjonsbegrepet .fb-kontroller {
+        flex: none;
+        width: 100%;
+    }
+
+    #funksjonsbegrepet .fb-grafikk {
+        width: 100%;
+    }
+}
